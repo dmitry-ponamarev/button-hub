@@ -47,8 +47,9 @@ rule.id / rule.name   # сработавшее правило
 
 Требуется Home Assistant 2025.1.0 или новее.
 
-**HACS:** добавьте репозиторий как пользовательский (Custom repository, категория Integration).
-Перед публикацией замените `OWNER` в `manifest.json` на владельца репозитория.
+Репозиторий: <https://github.com/dmitry-ponamarev/button-hub>.
+
+**HACS:** добавьте его как пользовательский (Custom repository, категория Integration).
 
 **Вручную:** скопируйте папку `custom_components/button_hub` в `config/custom_components/`
 и перезапустите HA. Собранный бандл панели уже лежит в `custom_components/button_hub/panel/`.

@@ -1,13 +1,15 @@
 {
   "domain": "button_hub",
   "name": "Центр беспроводных выключателей",
-  "codeowners": [],
+  "codeowners": [
+    "@dmitry-ponamarev"
+  ],
   "config_flow": true,
   "dependencies": ["frontend", "http", "websocket_api"],
-  "documentation": "https://github.com/OWNER/button-hub",
+  "documentation": "https://github.com/dmitry-ponamarev/button-hub",
   "integration_type": "hub",
   "iot_class": "local_push",
-  "issue_tracker": "https://github.com/OWNER/button-hub/issues",
+  "issue_tracker": "https://github.com/dmitry-ponamarev/button-hub/issues",
   "requirements": [],
   "single_config_entry": true,
   "version": "0.1.0",
