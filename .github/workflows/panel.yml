@@ -1,0 +1,29 @@
+name: Panel bundle
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    paths:
+      - "frontend/**"
+      - "custom_components/button_hub/panel/**"
+      - ".github/workflows/panel.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run typecheck
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+      - name: The committed bundle must match the sources
+        run: git diff --exit-code -- custom_components/button_hub/panel/button_hub-panel.js

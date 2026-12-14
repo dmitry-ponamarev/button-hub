@@ -1,0 +1,5 @@
+# Pinned to the Home Assistant release the integration was verified against
+# (2025.1.4, see "homeassistant" in custom_components/button_hub/manifest.json).
+# Bump both together after re-running the test suite on a newer release.
+pytest-homeassistant-custom-component==0.13.205
+ruff>=0.6

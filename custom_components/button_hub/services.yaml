@@ -1,0 +1,57 @@
+reload:
+  name: Reload rules
+  description: Reads the rules from storage again and rebuilds the subscriptions.
+list_bindings:
+  name: List rules
+  description: Returns all rules as JSON. Administrator only.
+simulate:
+  name: Simulate a gesture
+  description: Reports which rules a gesture would trigger, without running any action. Administrator only.
+  fields:
+    entity_id:
+      required: true
+      example: event.hue_dimmer_button_1
+      selector:
+        entity:
+          domain: event
+    event_type:
+      required: true
+      example: double
+      selector:
+        text:
+    press_count:
+      required: false
+      example: 2
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+export:
+  name: Export rules
+  description: Returns all rules as JSON that can be imported again. Administrator only.
+import:
+  name: Import rules
+  description: Adds rules from JSON. Administrator only.
+  fields:
+    rules:
+      required: true
+      example: '[{"entity_id": "event.hue_dimmer_button_1", "gesture": "double", "actions": [{"action": "light.toggle", "target": {"entity_id": "light.hall"}}]}]'
+      selector:
+        object:
+    mode:
+      required: false
+      default: merge
+      selector:
+        select:
+          options:
+            - merge
+            - replace
+capture:
+  name: Capture presses
+  description: Starts or stops recording the presses seen by the hub.
+  fields:
+    enabled:
+      required: true
+      selector:
+        boolean:

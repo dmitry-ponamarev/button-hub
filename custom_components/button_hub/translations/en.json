@@ -1,0 +1,246 @@
+{
+  "title": "Wireless Switch Hub",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Wireless Switch Hub",
+        "description": "Creates one hub for all wireless switches and remotes that are already connected to Home Assistant through ZHA, Zigbee2MQTT or MQTT.\n\nThe hub does not talk to the devices: it listens to their `event` entities and runs the actions you bind to gestures. Rules are added after setup, in the options of the integration or in the sidebar panel."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "The hub is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Button Hub",
+        "menu_options": {
+          "rules": "Rules",
+          "add_rule": "Add a rule",
+          "copy_device": "Copy a remote",
+          "switches": "Switches",
+          "settings": "Settings"
+        }
+      },
+      "rules": {
+        "title": "Rules",
+        "description": "Choose a rule to edit, switch on or off, duplicate, copy or delete.\n\nIf the list is empty, close this dialog and choose “Add a rule”.",
+        "data": {
+          "rule_id": "Rule"
+        }
+      },
+      "rule": {
+        "title": "Rule",
+        "menu_options": {
+          "edit": "Edit",
+          "toggle": "Switch on / off",
+          "duplicate": "Duplicate",
+          "copy_to": "Copy to other remotes",
+          "delete": "Delete"
+        }
+      },
+      "entity": {
+        "title": "Button",
+        "description": "Choose the button. A rule is bound to one `event` entity; a remote with several buttons has one entity per button.",
+        "data": {
+          "entity_id": "Button"
+        }
+      },
+      "gesture": {
+        "title": "Gesture",
+        "description": "Gesture for `{entity_id}`.\n\nEvent types reported by this entity: `{event_types}`.\n\nThe press count is only needed for remotes that report every press of a sequence (ZHA `multi_press`). Leave it empty to match any count.",
+        "data": {
+          "gesture": "Gesture",
+          "press_count": "Press count (optional)"
+        },
+        "data_description": {
+          "press_count": "The exact number of presses the rule reacts to."
+        }
+      },
+      "actions": {
+        "title": "Actions",
+        "description": "What `{gesture}` on `{entity_id}` should do.",
+        "data": {
+          "actions": "Actions",
+          "conditions": "Conditions (optional)",
+          "mode": "Run mode",
+          "max_exceeded": "When the limit is exceeded",
+          "name": "Name (optional)",
+          "enabled": "Enabled"
+        },
+        "data_description": {
+          "mode": "Single: a new press is ignored while the actions run. Restart: a new press cancels the running actions. Queued and Parallel: presses wait in a queue or run side by side.",
+          "max_exceeded": "How loudly to report that the limit of the run mode was reached."
+        }
+      },
+      "delete": {
+        "title": "Delete rule",
+        "description": "Delete the rule “{rule}”? Its actions will no longer be triggered."
+      },
+      "copy_to": {
+        "title": "Copy the rule",
+        "description": "The rule is copied to the same button on other remotes.\n\nRules to copy: {rules}. Compatible buttons found: {targets}."
+      },
+      "copy_device": {
+        "title": "Copy a remote",
+        "description": "Choose a button of the remote whose rules you want to copy. Every rule of that remote is copied to the buttons with the same name on the remotes you select next.\n\nIf the list is empty, no remote has rules yet.",
+        "data": {
+          "entity_id": "Button of the source remote"
+        }
+      },
+      "copy_device_targets": {
+        "title": "Target remotes",
+        "description": "Rules to copy: {rules}. Compatible buttons found: {targets}.\n\nOnly buttons with the same name on other remotes are listed."
+      },
+      "copy_result": {
+        "title": "Copy finished",
+        "description": "Created: {created}.\nSkipped: {skipped}.\n\n{details}"
+      },
+      "switches": {
+        "title": "Switches",
+        "description": "Remotes: {switches}, buttons: {buttons}, rules: {rules}, problems: {problems}.\n\n{details}\n\n✗ — the entity is unavailable, ⚠ — several rules share one gesture, YAML — the remote is already handled by a YAML automation.\n\nClose the dialog to leave this page.",
+        "data": {
+          "switch": "Remote"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "How the hub reacts to the presses.",
+        "data": {
+          "debounce_ms": "Duplicate protection (ms)",
+          "resolution_ms": "Gesture resolution window (ms)",
+          "observer": "Observer mode",
+          "default_max_exceeded": "Default log level for new rules"
+        },
+        "data_description": {
+          "debounce_ms": "The same gesture repeated within this time is ignored. 0 disables the protection.",
+          "resolution_ms": "How long a single click waits for a double or triple click on remotes that report every press (ZHA). 0 disables the window.",
+          "observer": "Gestures are logged, but no actions run. Use it to see what a remote reports.",
+          "default_max_exceeded": "Used for new rules when the limit of the run mode is reached."
+        }
+      }
+    },
+    "error": {
+      "no_actions": "Add at least one action.",
+      "invalid_rule": "The rule could not be saved. Check the gesture and the press count.",
+      "unknown_entity": "Choose an existing event entity."
+    },
+    "abort": {
+      "no_rules": "There are no rules yet.",
+      "rule_not_found": "This rule no longer exists.",
+      "no_copy_targets": "No other remote has a button with the same name that supports this gesture.",
+      "no_source_rules": "No remote has rules yet."
+    }
+  },
+  "selector": {
+    "gesture": {
+      "options": {
+        "single": "Single press",
+        "double": "Double press",
+        "triple": "Triple press",
+        "long": "Long press",
+        "release": "Release"
+      }
+    },
+    "script_mode": {
+      "options": {
+        "single": "Single",
+        "restart": "Restart",
+        "queued": "Queued",
+        "parallel": "Parallel"
+      }
+    },
+    "max_exceeded": {
+      "options": {
+        "SILENT": "Silent",
+        "DEBUG": "Debug",
+        "INFO": "Info",
+        "WARNING": "Warning",
+        "ERROR": "Error"
+      }
+    }
+  },
+  "services": {
+    "reload": {
+      "name": "Reload rules",
+      "description": "Reads the rules from storage again and rebuilds the subscriptions."
+    },
+    "list_bindings": {
+      "name": "List rules",
+      "description": "Returns all rules as JSON. Administrator only."
+    },
+    "simulate": {
+      "name": "Simulate a gesture",
+      "description": "Reports which rules a gesture would trigger, without running any action. Administrator only.",
+      "fields": {
+        "entity_id": {
+          "name": "Button",
+          "description": "Event entity of the button."
+        },
+        "event_type": {
+          "name": "Event type",
+          "description": "Raw event type as the integration reports it, for example single_press or double."
+        },
+        "press_count": {
+          "name": "Press count",
+          "description": "Number of presses, when the source reports it."
+        }
+      }
+    },
+    "export": {
+      "name": "Export rules",
+      "description": "Returns all rules as JSON that can be imported again. Administrator only."
+    },
+    "import": {
+      "name": "Import rules",
+      "description": "Adds rules from JSON. Administrator only.",
+      "fields": {
+        "rules": {
+          "name": "Rules",
+          "description": "List of rule objects."
+        },
+        "mode": {
+          "name": "Mode",
+          "description": "merge keeps the existing rules and replaces rules with the same id; replace deletes every existing rule first."
+        }
+      }
+    },
+    "capture": {
+      "name": "Capture presses",
+      "description": "Starts or stops recording the presses seen by the hub.",
+      "fields": {
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether presses are recorded."
+        }
+      }
+    }
+  },
+  "issues": {
+    "switch_unavailable": {
+      "title": "Switch is unavailable",
+      "description": "The rule “{rule}” is bound to `{entity_id}`, which no longer exists or is disabled. The rule is kept and will work again when the entity is back with the same unique ID. Delete the rule if the switch is gone for good."
+    },
+    "gesture_conflict": {
+      "title": "Several rules for one gesture",
+      "description": "The gesture `{gesture}` on `{entity_id}` is bound to several rules: {rules}. All of them run. Remove the extra rules if that is not intended."
+    },
+    "yaml_automation": {
+      "title": "Remote is already handled by an automation",
+      "description": "The remote “{device}” has rules in Button Hub and is also triggered by {count} device trigger(s) in {sources}. Both will run, so the same press may act twice. Remove one of them."
+    },
+    "press_count_unsupported": {
+      "title": "Rule needs a press count",
+      "description": "The rule “{rule}” reacts to exactly {press_count} presses on `{entity_id}`, but this integration does not report a press count. The rule will not trigger. Clear the press count in the rule."
+    },
+    "rule_broken": {
+      "title": "Broken rule in storage",
+      "description": "Rule #{index} in the Button Hub storage could not be loaded: {error}. It is skipped and will be removed the next time the rules are saved."
+    },
+    "rule_invalid": {
+      "title": "Rule cannot run",
+      "description": "The rule “{rule}” on `{entity_id}` has actions or conditions that are not valid: {error}. Open the rule and fix it."
+    }
+  }
+}

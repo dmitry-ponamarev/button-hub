@@ -1,0 +1,142 @@
+rules:
+  # Bronze
+  action-setup:
+    status: done
+    comment: Services are registered in async_setup_entry; the integration has no entities.
+  appropriate-polling:
+    status: exempt
+    comment: The hub does not poll anything: it listens to state changes of event entities.
+  brands:
+    status: exempt
+    comment: Custom integration without brand assets.
+  common-modules:
+    status: done
+    comment: Constants, models, storage, discovery, engine and services live in their own modules.
+  config-flow:
+    status: done
+  config-flow-test-coverage:
+    status: done
+  dependency-transparency:
+    status: done
+    comment: frontend, http and websocket_api are declared in the manifest; there are no Python requirements.
+  docs-actions:
+    status: done
+  docs-high-level-description:
+    status: done
+  docs-installation-instructions:
+    status: done
+  docs-removal-instructions:
+    status: done
+  entity-event-setup:
+    status: exempt
+    comment: The integration creates no entities.
+  entity-unique-id:
+    status: exempt
+    comment: The integration creates no entities.
+  has-entity-name:
+    status: exempt
+    comment: The integration creates no entities.
+  runtime-data:
+    status: done
+  test-before-configure:
+    status: exempt
+    comment: The config flow has no user input to test.
+  test-before-setup:
+    status: exempt
+    comment: Setup reads a local store and never talks to a device or a cloud.
+  unique-config-entry:
+    status: done
+
+  # Silver
+  action-exceptions:
+    status: done
+    comment: Services raise HomeAssistantError when the hub is not loaded and Unauthorized for non-admins.
+  config-entry-unloading:
+    status: done
+  docs-configuration-parameters:
+    status: done
+  docs-installation-parameters:
+    status: exempt
+    comment: There are no installation parameters.
+  entity-unavailable:
+    status: exempt
+    comment: The integration creates no entities.
+  integration-owner:
+    status: todo
+  log-when-unavailable:
+    status: exempt
+    comment: The integration creates no entities.
+  parallel-updates:
+    status: exempt
+    comment: The integration creates no entities.
+  reauthentication-flow:
+    status: exempt
+    comment: The integration has no credentials.
+  test-coverage:
+    status: done
+    comment: 95% of the 1625 statements (panel.py 89%, config_flow.py 93%).
+
+  # Gold
+  devices:
+    status: exempt
+    comment: The integration creates no devices.
+  diagnostics:
+    status: done
+  discovery:
+    status: exempt
+    comment: The hub works over event entities of other integrations and is added manually.
+  discovery-update-info:
+    status: exempt
+    comment: The hub is added manually.
+  docs-data-update:
+    status: done
+  docs-examples:
+    status: done
+  docs-known-limitations:
+    status: done
+  docs-supported-devices:
+    status: done
+  docs-supported-functions:
+    status: done
+  docs-troubleshooting:
+    status: done
+  docs-use-cases:
+    status: done
+  dynamic-devices:
+    status: exempt
+    comment: The integration creates no devices.
+  entity-category:
+    status: exempt
+    comment: The integration creates no entities.
+  entity-device-class:
+    status: exempt
+    comment: The integration creates no entities.
+  entity-disabled-by-default:
+    status: exempt
+    comment: The integration creates no entities.
+  entity-translations:
+    status: exempt
+    comment: The integration creates no entities.
+  exception-translations:
+    status: todo
+  icon-translations:
+    status: exempt
+    comment: The integration creates no entities.
+  reconfiguration-flow:
+    status: exempt
+    comment: The hub has nothing to reconfigure; rules and settings are edited in the options flow.
+  repair-issues:
+    status: done
+  stale-devices:
+    status: exempt
+    comment: The integration creates no devices.
+
+  # Platinum
+  async-dependency:
+    status: done
+    comment: The only blocking work, reading YAML automations, runs in the executor.
+  inject-websession:
+    status: exempt
+    comment: The integration makes no HTTP requests.
+  strict-typing:
+    status: todo
